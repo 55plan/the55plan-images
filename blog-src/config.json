@@ -1,0 +1,11 @@
+{
+  "site_name": "The 55 Plan",
+  "tagline": "Two Aussies aged 50. Paid-off home. Retiring at 55 on A$15k a month.",
+  "base_url": "https://55plan.github.io/the55plan-images",
+  "path_prefix": "/the55plan-images",
+  "x_handle": "fireandfreeat55",
+  "x_url": "https://x.com/fireandfreeat55",
+  "image_base": "post-images",
+  "teal": "#015557",
+  "orange": "#F6A43F"
+}

@@ -1,0 +1,15 @@
+{
+  "_readme": "Leave url empty until the affiliate programme has approved us and given us a real link. Never invent a link. When url is set, every article that contains the matching {{affiliate:key}} marker shows a clearly labelled #ad box. Check blurb against the vendor's own site before publishing.",
+  "sharesight": {
+    "name": "Sharesight",
+    "url": "",
+    "blurb": "Sharesight is a portfolio tracking tool for investors.",
+    "cta": "Try Sharesight"
+  },
+  "navexa": {
+    "name": "Navexa",
+    "url": "",
+    "blurb": "Navexa is a portfolio tracking tool for investors.",
+    "cta": "Try Navexa"
+  }
+}

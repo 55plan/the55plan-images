@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://55plan.github.io/the55plan-images/sitemap.xml
