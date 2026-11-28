@@ -113,6 +113,10 @@ A big super balance doesn't solve this. A $2 million super balance at 55 is stil
 - **Map out what pays the bills until your first condition of release.** That's the real size of the bridge.
 - **Talk to a licensed financial adviser** or use the free tools on Moneysmart before acting on any of this. Your circumstances are different from ours.
 
+## See what it means for your plan
+
+If you retire before super unlocks, the gap has to be funded from money outside super. Our free [retire-at-55 calculator](/calculator/) shows how long that money could last, with the bridge year by year. The starting numbers are examples only. It's general information, not advice.
+
 ## Follow along
 
 We're sharing the real numbers on super, tax and the 55 to 60 bridge as we work through them. If this was useful, you can follow **[@fireandfreeat55 on X](https://x.com/fireandfreeat55)**, where we post every day.

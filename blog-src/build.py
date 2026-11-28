@@ -61,7 +61,7 @@ def md(text):
 
 def layout(title, desc, path, content, *, og_image=None, jsonld=None, kind="website", noindex=False, nav_active=""):
     canonical = absurl(path)
-    nav = [("/", "Home"), ("/articles/", "Articles"), ("/about/", "About"),
+    nav = [("/", "Home"), ("/articles/", "Articles"), ("/calculator/", "Calculator"), ("/about/", "About"),
            ("/disclaimer/", "Disclaimer"), ("/affiliate-disclosure/", "Affiliate disclosure")]
     navhtml = "".join(f'<a href="{url(p)}"{" aria-current=page" if p == nav_active else ""}>{n}</a>' for p, n in nav)
     img = absurl(f"/img/{og_image}") if og_image else absurl("/img/avatar-400.png")
@@ -183,8 +183,9 @@ def main():
     home = f'''<section class="hero-block">
 <h1>Retiring at 55 on A$15k a month. Real numbers, shown in full.</h1>
 <p class="lead">We're two Aussies aged 50 with a paid-off home. Here we turn our best weekly X threads into longer guides on super, tax and the 55 to 60 bridge, with every figure checked against the ATO, Moneysmart or Services Australia.</p>
-<p><a class="btn" href="{CFG["x_url"]}" rel="noopener">Follow @{CFG["x_handle"]} on X</a> <a class="btn btn-ghost" href="{url("/articles/")}">Read the articles</a></p>
+<p><a class="btn" href="{url("/calculator/")}">Try the free calculator</a> <a class="btn btn-ghost" href="{url("/articles/")}">Read the articles</a> <a class="btn btn-ghost" href="{CFG["x_url"]}" rel="noopener">Follow @{CFG["x_handle"]} on X</a></p>
 </section>
+<section class="notice"><strong>New: free retire-at-55 calculator.</strong> See how long your money could last through the bridge to 60, super and the Age Pension, with stress tests. <a href="{url("/calculator/")}">Open the calculator</a>. General information only.</section>
 <section><h2>Latest articles</h2><ul class="cards">{cards(arts[:6])}</ul></section>
 <section class="notice"><strong>General information only. Not financial advice.</strong> We are not licensed financial advisers. <a href="{url("/disclaimer/")}">Read the disclaimer</a>.</section>'''
     write("/index.html", layout(CFG["site_name"] + ": retiring at 55 on A$15k a month (Australia)",
@@ -193,6 +194,24 @@ def main():
           jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": CFG["site_name"], "url": absurl("/"), "inLanguage": "en-AU"}))
     write("/articles/index.html", layout("Articles", "Long-form guides on Australian super, tax, preservation age and the Age Pension for people planning to retire early.",
           "/articles/", f'<h1>Articles</h1><ul class="cards">{cards(arts)}</ul>', nav_active="/articles/"))
+
+    # ---- calculator (static page + plain JS, no build step for the JS)
+    cdir = ROOT / "calculator"
+    (OUT / "calculator").mkdir(exist_ok=True)
+    shutil.copy(cdir / "calculator.js", OUT / "calculator" / "calculator.js")
+    cstate = {}
+    chtml = (cdir / "calculator.html").read_text()
+    chtml = chtml.replace("{{PFX}}", PFX).replace("{{X_URL}}", CFG["x_url"]).replace("{{X_HANDLE}}", CFG["x_handle"])
+    chtml = render_affiliates(chtml, cstate)
+    if cstate.get("has_affiliate"):
+        chtml = chtml.replace('<section class="calc-answer"', f'<p class="ad-banner"><strong>#ad</strong> This page contains an affiliate link. <a href="{url("/affiliate-disclosure/")}">Read our disclosure</a>.</p>\n<section class="calc-answer"', 1)
+    cdesc = "Free retire-at-55 calculator for Australians: how long your money lasts, the bridge to 60, super drawdown and Age Pension estimate. General information only."
+    cld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "The 55 Plan retire-at-55 calculator",
+           "url": absurl("/calculator/"), "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)",
+           "inLanguage": "en-AU", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"},
+           "publisher": {"@type": "Organization", "name": CFG["site_name"]}}
+    write("/calculator/index.html", layout("Retire-at-55 calculator (free, Australia)", cdesc, "/calculator/", chtml,
+          og_image=None, jsonld=cld, nav_active="/calculator/"))
 
     # ---- static pages
     aff_active = [a for a in AFF.values() if isinstance(a, dict) and a.get("url")]
@@ -210,7 +229,7 @@ def main():
           f'<h1>Page not found</h1><p><a href="{url("/")}">Back to the home page</a>.</p>', noindex=True))
 
     # ---- sitemap, robots, feed
-    urls = [("/", TODAY), ("/articles/", TODAY), ("/about/", TODAY), ("/disclaimer/", TODAY), ("/affiliate-disclosure/", TODAY)]
+    urls = [("/", TODAY), ("/articles/", TODAY), ("/calculator/", TODAY), ("/about/", TODAY), ("/disclaimer/", TODAY), ("/affiliate-disclosure/", TODAY)]
     urls += [(f'/articles/{a["slug"]}/', a.get("updated", a["date"])) for a in arts]
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{absurl(p)}</loc><lastmod>{d}</lastmod></url>\n" for p, d in urls) + "</urlset>\n")
@@ -228,6 +247,11 @@ def main():
                 print(f"IDENTIFYING WORD '{w}' in {p}"); bad += 1
         if "not financial advice" not in t:
             print(f"MISSING DISCLAIMER in {p}"); bad += 1
+    for p in OUT.rglob("*.js"):
+        t = p.read_text().lower()
+        for w in BANNED:
+            if re.search(rf"\b{w}\b", t):
+                print(f"IDENTIFYING WORD '{w}' in {p}"); bad += 1
     if bad:
         sys.exit("Build failed safety checks")
     print(f"Built {len(arts)} articles -> {OUT}")

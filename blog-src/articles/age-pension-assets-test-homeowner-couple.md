@@ -98,6 +98,10 @@ If you want to claim any Age Pension, this is worth understanding before you mov
 - Super isn't counted before Age Pension age (unless the fund is paying a pension), but it **is** counted from 67.
 - These are today's figures. Over 12 to 17 years, thresholds, rates and rules will change.
 
+## Estimate it for your own numbers
+
+Our free [retire-at-55 calculator](/calculator/) includes a simplified Age Pension estimate that uses these limits, and shows the first age a part pension might start. It's a rough guide and not an assessment by Services Australia. General information only, not advice.
+
 ## Follow along
 
 We're sharing the real numbers on super, tax and the 55 to 60 bridge as we plan. If this helped, follow **[@fireandfreeat55 on X](https://x.com/fireandfreeat55)**, where we post every day.

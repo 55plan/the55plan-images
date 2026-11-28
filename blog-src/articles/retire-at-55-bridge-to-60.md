@@ -90,9 +90,13 @@ It isn't a clever super hack. It's arithmetic plus time.
 
 - **Check your preservation age** against the ATO table, not a forum post.
 - **Write down your real monthly spending**, then multiply by the number of bridge years.
-- **Add an inflation assumption** to see the bill in future dollars.
+- **Add an inflation assumption** to see the bill in future dollars, or let our [free calculator](/calculator/) do the arithmetic for you.
 - **Check your super statement** for any unrestricted non-preserved amounts.
 - **Try Moneysmart's free retirement planner**, and talk to a licensed financial adviser before acting.
+
+## Try it with your own numbers
+
+We've built a free calculator that runs this bridge year by year, then carries the money through super and the Age Pension to age 95, with stress tests for bad early returns and higher inflation. Every starting number is an example, so replace them with yours: **[open the retire-at-55 calculator](/calculator/)**. It's general information only, not advice.
 
 ## Follow along
 

@@ -1,0 +1,149 @@
+<article class="article calc">
+<p class="crumbs"><a href="{{PFX}}/">Home</a> / Calculator</p>
+<h1>Retire-at-55 calculator: how long will the money last?</h1>
+<p class="lead">A free, simple calculator for Australians planning to stop work early. It follows the money through the bridge to 60, super drawdown and the Age Pension, in today's dollars. Everything runs in your browser; nothing you type is sent anywhere.</p>
+
+<div class="notice calc-notice" role="note"><strong>General information only, not personal financial advice.</strong> This calculator is an educational tool. It doesn't take your objectives, finances or needs into account, and its results are estimates, not forecasts or recommendations. Consider your own circumstances, and speak to a licensed financial adviser before you act. <a href="{{PFX}}/disclaimer/">Full disclaimer</a>.</div>
+
+<noscript><p class="notice">This calculator needs JavaScript. Without it you can still read the assumptions and sources below.</p></noscript>
+
+<section class="calc-answer" aria-live="polite" aria-label="Your result">
+<p class="calc-badge" id="ans-badge"></p>
+<p class="calc-big" id="ans-big">Loading…</p>
+<p id="ans-sub" class="calc-sub"></p>
+<p id="ans-stress" class="calc-sub calc-small"></p>
+<p class="calc-small calc-example" id="ans-example">Example inputs, not a recommendation. These are made-up round figures for a couple, both aged 50, who own their home. Replace them with your own.</p>
+</section>
+
+<section class="calc-cards" aria-label="Key results">
+<div class="calc-card"><h2 id="card-bridge-h">Bridge</h2><p><span id="card-bridge-s" class="calc-pill"></span></p><p id="card-bridge-t"></p></div>
+<div class="calc-card"><h2 id="card-ap-h">Age Pension</h2><p><span id="card-ap-s" class="calc-pill"></span></p><p id="card-ap-t"></p></div>
+<div class="calc-card"><h2 id="card-su-h">Super unlocks</h2><p><span id="card-su-s" class="calc-pill"></span></p><p id="card-su-t"></p></div>
+</section>
+
+<section aria-labelledby="h-inputs">
+<h2 id="h-inputs">Your numbers</h2>
+<p class="calc-small">Every value starts as an <strong>example input</strong>. Use the sliders or type exact numbers; the answer updates as you go.</p>
+<div class="calc-toolbar">
+<fieldset class="calc-seg"><legend class="sr">Household</legend>
+<input type="radio" name="hh" id="hh-couple" value="1"><label for="hh-couple">Couple</label>
+<input type="radio" name="hh" id="hh-single" value="0"><label for="hh-single">Single</label>
+</fieldset>
+<label class="calc-check"><input type="checkbox" id="home"> We own our home</label>
+</div>
+<div id="fields-basic" class="calc-fields"></div>
+<p id="rec-note" class="calc-small" hidden>Retirement age can't be below your current age, so the model retires you now.</p>
+
+<details class="calc-adv">
+<summary>Advanced: returns, inflation, tax and contributions</summary>
+<p class="calc-small">Returns are per year, after investment fees. These are example assumptions, not forecasts. The model doesn't check contribution caps; see the ATO for current limits.</p>
+<div id="fields-adv" class="calc-fields"></div>
+</details>
+
+<div class="calc-actions">
+<button type="button" class="btn btn-ghost" id="reset">Reset to example</button>
+<button type="button" class="btn" id="share">Copy a link to these numbers</button>
+</div>
+<label class="calc-check"><input type="checkbox" id="remember"> Remember my numbers on this device (saved in your browser only)</label>
+<p class="calc-small"><label for="share-out" class="sr">Link to these numbers</label><input id="share-out" class="calc-share" readonly> <span id="share-msg" role="status"></span></p>
+</section>
+
+{{affiliate:sharesight}}
+
+<section aria-labelledby="h-chart">
+<h2 id="h-chart">Wealth by age</h2>
+<p class="calc-small">Total, outside super and super, in today's dollars at the end of each year.</p>
+<div class="calc-legend"><span><i style="background:#015557"></i>Total</span><span><i style="background:#E08A12"></i>Outside super</span><span><i style="background:#4E79B5"></i>Super</span></div>
+<div id="chart-main" class="calc-chart"></div>
+<p id="readout-main" class="calc-small calc-readout" aria-live="off"></p>
+<details><summary>Show the year-by-year numbers</summary>
+<div class="tablewrap"><table><thead><tr><th>Age</th><th>Total</th><th>Outside super</th><th>Super</th><th>Spending</th><th>Age Pension</th></tr></thead><tbody id="tbl-years"></tbody></table></div>
+</details>
+</section>
+
+<section aria-labelledby="h-stress">
+<h2 id="h-stress">Stress tests</h2>
+<p>Each test reruns the whole projection with one thing changed, so you can see how fragile the answer is.</p>
+<div class="tablewrap"><table><thead><tr><th>Scenario</th><th>Result</th><th>At 75</th><th>At 85</th><th>Age Pension</th></tr></thead><tbody id="tbl-stress"></tbody></table></div>
+<ul class="calc-small">
+<li><strong>Bad early returns:</strong> returns of -15%, -5% and +2% in your first three years of retirement, on both super and savings outside super, then your normal returns.</li>
+<li><strong>Higher inflation:</strong> two percentage points a year above your inflation setting, for the whole plan.</li>
+<li><strong>Retire later:</strong> one and two years after the age you chose.</li>
+</ul>
+<fieldset class="calc-seg calc-seg-wrap"><legend class="sr">Compare a scenario with the base case</legend>
+<input type="radio" name="sv" id="sv-bad" checked><label for="sv-bad">Bad early returns</label>
+<input type="radio" name="sv" id="sv-infl"><label for="sv-infl">Higher inflation</label>
+<input type="radio" name="sv" id="sv-later1"><label for="sv-later1" id="lbl-later1">Retire later</label>
+<input type="radio" name="sv" id="sv-later2"><label for="sv-later2" id="lbl-later2">Retire later</label>
+</fieldset>
+<div id="chart-scen" class="calc-chart"></div>
+<p id="readout-scen" class="calc-small calc-readout"></p>
+</section>
+
+<section aria-labelledby="h-bridge">
+<h2 id="h-bridge">The bridge, year by year</h2>
+<div id="bridge-wrap">
+<p class="calc-small">Years when you've retired but no super is open yet, funded from savings outside super. Today's dollars.</p>
+<div class="tablewrap"><table><thead><tr><th>Age</th><th>Start</th><th>Earnings</th><th>Spent</th><th>End</th></tr></thead><tbody id="tbl-bridge"></tbody></table></div>
+</div>
+<p id="bridge-none" hidden>In this example super is open as soon as you stop work, so no bridge is needed.</p>
+<p class="calc-small">Read more: <a href="{{PFX}}/articles/retire-at-55-australia-bridge-to-60/">Retiring at 55 in Australia: how big is the bridge to 60?</a></p>
+</section>
+
+<section aria-labelledby="h-ap">
+<h2 id="h-ap">Age Pension estimate</h2>
+<p class="calc-small">A rough estimate, not a Services Australia assessment. Today's dollars; the lower of the assets test and income test applies.</p>
+<div class="tablewrap"><table><thead><tr><th>Age</th><th>Assets</th><th>Per person, per fortnight</th><th>Per year</th></tr></thead><tbody id="tbl-ap"></tbody></table></div>
+<ul id="ap-facts" class="calc-small"></ul>
+<p class="calc-small">Read more: <a href="{{PFX}}/articles/age-pension-assets-test-homeowner-couples/">Age Pension assets test for homeowner couples</a></p>
+</section>
+
+<section aria-labelledby="h-sd">
+<h2 id="h-sd">Super drawdown</h2>
+<div class="tablewrap"><table><thead><tr><th>Who</th><th>Pension starts</th><th>Balance then</th><th>First minimum</th></tr></thead><tbody id="tbl-sd"></tbody></table></div>
+<p id="sd-note" class="calc-small"></p>
+<p class="calc-small">Read more: <a href="{{PFX}}/articles/can-you-access-super-at-55/">Can you access super at 55?</a></p>
+</section>
+
+<section aria-labelledby="h-assume">
+<h2 id="h-assume">Assumptions, and what's simplified</h2>
+<p>The model is deliberately simple. It is the same year-by-year engine as our own planning spreadsheet. Please read these before relying on any result.</p>
+<ul>
+<li><strong>Everything is in today's dollars.</strong> Spending is a flat amount you choose, rising with inflation each year. Results are shown with inflation taken out.</li>
+<li><strong>Returns are fixed.</strong> Your chosen yearly return is applied to the average balance each year, after fees. Real markets go up and down; the bad-early-returns test is the only volatility shown.</li>
+<li><strong>Super access.</strong> Super is treated as locked until the first person's preservation age, 60 for anyone born from 1 July 1964, and only once retired, or from 65 regardless. Special early-access conditions aren't modelled. Both people retire in the same year, when you reach the retirement age.</li>
+<li><strong>Before you retire,</strong> salary is assumed to cover living costs. Your extra savings go outside super, and before-tax contributions go into super less the contributions tax you set. Both rise with inflation. Salary tax isn't modelled.</li>
+<li><strong>Order of drawing money each year:</strong> Age Pension first, then the minimum super pension payments, then savings outside super, then extra from super (shared between partners by balance).</li>
+<li><strong>Tax is simplified.</strong> Earnings outside super are taxed at one flat rate you choose. Super earnings are taxed at the rate you choose before the pension starts. Once a pension starts, earnings are treated as tax-free up to the $2.1m transfer balance cap, held at today's value (the real cap is indexed), and any balance above it is taxed at that same rate. Payments from super after 60 are treated as tax-free. Capital gains timing, Medicare levy, Division 293, downsizer and non-concessional contributions aren't modelled.</li>
+<li><strong>Minimum pension payments</strong> use the ATO's standard percentages by age: 4% under 65, 5%, 6%, 7%, 9%, 11%, and 14% from 95.</li>
+<li><strong>Age Pension is a simplified estimate.</strong> It starts at 67 for each person. The result is the lower of the assets test and the income test, using the limits, free areas, tapers, deeming rates and maximum rates from 20 September 2026, rising with inflation. The family home is excluded, and the "other assets" you enter count. All super counts once a person is of pension age. It assumes at least one of you gets a pension (which sets the couple deeming threshold), and ignores Work Bonus, Rent Assistance, supplement rules and part-year payments.</li>
+<li><strong>Not modelled:</strong> aged care, health costs, one-off spending, the death of a partner, changes to the law, and anything specific to your fund or situation.</li>
+<li><strong>The projection runs to age 95</strong> for the first person. "Funded to 95" means spending was met every year to that age in this example, not that it's guaranteed.</li>
+<li><strong>Your results are not saved on our side.</strong> The page uses no analytics, cookies or trackers. If you tick "Remember", your numbers are stored in your own browser only.</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-follow">
+<h2 id="h-follow">Follow along</h2>
+<p>We're sharing the real numbers on super, tax and the 55 to 60 bridge. Follow <strong><a href="{{X_URL}}" rel="noopener">@{{X_HANDLE}} on X</a></strong>, or read the <a href="{{PFX}}/articles/">articles</a>.</p>
+</section>
+
+<section aria-labelledby="h-sources">
+<h2 id="h-sources">Sources</h2>
+<p>Official figures checked on 29 November 2026. They change (Age Pension figures move in March, July and September), so check the originals.</p>
+<ul>
+<li><a rel="noopener" href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/transfer-balance-cap">ATO: Transfer balance cap</a> ($2.1 million for 2026–27)</li>
+<li><a rel="noopener" href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super">ATO: Payments from super</a> (preservation age, minimum annual pension payments)</li>
+<li><a rel="noopener" href="https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options">ATO: When you can withdraw your super</a> (conditions of release, including age 65)</li>
+<li><a rel="noopener" href="https://www.servicesaustralia.gov.au/assets-test-for-age-pension">Services Australia: Assets test for Age Pension</a> (limits from 20 September 2026)</li>
+<li><a rel="noopener" href="https://www.servicesaustralia.gov.au/income-test-for-age-pension">Services Australia: Income test for Age Pension</a> (free areas and tapers)</li>
+<li><a rel="noopener" href="https://www.servicesaustralia.gov.au/how-much-age-pension-you-can-get">Services Australia: How much Age Pension you can get</a> (maximum rates)</li>
+<li><a rel="noopener" href="https://www.servicesaustralia.gov.au/deeming?context=22526">Services Australia: Deeming</a> (1.75% and 3.75%, thresholds)</li>
+<li><a rel="noopener" href="https://guides.dss.gov.au/social-security-guide/4/2/3">DSS Social Security Guide 4.2.3</a> (assets test taper of $3 per fortnight per $1,000)</li>
+<li><a rel="noopener" href="https://moneysmart.gov.au/retirement-income/retirement-planner">Moneysmart: Retirement planner</a> (the government's free planner)</li>
+</ul>
+</section>
+
+<p class="notice end-notice"><strong>Not financial advice.</strong> This calculator is general information and doesn't take your objectives, finances or needs into account. Consider your own circumstances or speak to a licensed financial adviser. <a href="{{PFX}}/disclaimer/">Read the full disclaimer</a>.</p>
+</article>
+<script src="{{PFX}}/calculator/calculator.js" defer></script>
